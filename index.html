@@ -5,6 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mis XV · Josefina</title>
+
+  <!-- Open Graph para vista previa en WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aghemojosefinaxv.github.io/MisxvJosefina/" />
+  <meta property="og:title" content="Mis XV · Josefina" />
+  <meta property="og:description"
+    content="Te invito a festejar mis 15 años el 22 de enero de 2027 en Salón El 78. Confirmá tu asistencia aquí." />
+  <meta property="og:image" content="https://aghemojosefinaxv.github.io/MisxvJosefina/JOse.jpg" />
+  <meta property="og:image:alt" content="Invitación de Mis XV de Josefina" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;600;700&display=swap"
@@ -1080,79 +1090,4 @@
 
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
       const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
-
-      document.getElementById('cd-dias').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-horas').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-min').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-seg').textContent = String(s).padStart(2, '0');
-    }
-
-    actualizarCuenta();
-    setInterval(actualizarCuenta, 1000);
-
-    /* ==================== INTERACCIONES #4, #5 Y #7 ==================== */
-    function toggleVestido() {
-      const detalle = document.getElementById('dresscode-detalle');
-      const btn = document.getElementById('btn-vestido');
-      if (!detalle || !btn) return;
-      const abierto = detalle.classList.toggle('abierto');
-      btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-    }
-
-    function setAsistencia(valor) {
-      asistenciaActual = valor;
-      document.getElementById('btn-asist-si').classList.toggle('activa', valor.includes('Sí'));
-      document.getElementById('btn-asist-no').classList.toggle('activa', !valor.includes('Sí'));
-    }
-
-    function enviarWhatsApp(e) {
-      e.preventDefault();
-      const nombre = document.getElementById('rsvp-nombre').value.trim();
-      const cantidad = document.getElementById('rsvp-cantidad').value;
-      const dieta = document.getElementById('rsvp-dieta').value;
-      const detalle = document.getElementById('rsvp-detalle').value.trim();
-
-      let texto = `Hola! Confirmación para los XV de Josefina (22/01/2027):\n`;
-      texto += `• Nombre y apellido: ${nombre}\n`;
-      texto += `• Asistencia: ${asistenciaActual}\n`;
-      texto += `• Cantidad de personas: ${cantidad}\n`;
-      texto += `• Dieta especial: ${dieta}`;
-      if (detalle) {
-        texto += `\n• Detalle: ${detalle}`;
-      }
-
-      const url = `https://wa.me/5493512485998?text=${encodeURIComponent(texto)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    function toggleRegalo() {
-      const nota = document.getElementById('nota-regalo-bancaria');
-      const btn = document.getElementById('btn-regalo');
-      if (!nota || !btn) return;
-      const abierta = nota.classList.toggle('abierta');
-      btn.setAttribute('aria-expanded', abierta ? 'true' : 'false');
-    }
-
-    function copiarAlias() {
-      const alias = document.getElementById('alias-regalo').textContent.trim();
-      navigator.clipboard?.writeText(alias).then(() => {
-        alert('Alias copiado: ' + alias);
-      }).catch(() => {
-        alert('Alias: ' + alias);
-      });
-    }
-
-    function verFoto(src) {
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox').classList.add('activo');
-    }
-
-    function cerrarFoto() {
-      document.getElementById('lightbox').classList.remove('activo');
-    }
-  </script>
-</body>
-
-</html>
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1
