@@ -1,1008 +1,1080 @@
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;600;700&display=swap"
-  rel="stylesheet">
+<!DOCTYPE html>
+<html lang="es">
 
-<style>
-  @font-face {
-    font-family: 'Le Jour Script';
-    src: local('Le Jour Script'), local('LeJourScript');
-    font-weight: normal;
-    font-style: normal;
-    font-display: swap;
-  }
-
-  #invitacion-josefina-wrap {
-    --bg-crema: #f8f2eb;
-    --tierra-dorado: #b29262;
-    --salvia-claro: #dfdbae;
-    --terracota: #b45b28;
-    --naranja-apagado: #bb7b35;
-    --texto-oscuro: #3a2d22;
-    --texto-suave: #6b5848;
-    --blanco-tarjeta: #fffdfb;
-    --borde-suave: rgba(178, 146, 98, 0.35);
-    --fuente-script: 'Le Jour Script', 'Great Vibes', cursive;
-    --fuente-cuerpo: 'Nunito', sans-serif;
-
-    background-color: var(--bg-crema);
-    color: var(--texto-oscuro);
-    font-family: var(--fuente-cuerpo);
-    line-height: 1.6;
-    overflow-x: hidden;
-    max-width: 540px;
-    margin: 0 auto;
-    padding: 14px 14px 64px;
-    border-radius: 24px;
-  }
-
-  #invitacion-josefina-wrap * {
-    box-sizing: border-box;
-  }
-
-  /* ==================== INTRO: SOBRE CON SELLO ==================== */
-  #sobre-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    background:
-      radial-gradient(circle at 20% 20%, rgba(223, 219, 174, 0.55), transparent 45%),
-      radial-gradient(circle at 80% 75%, rgba(180, 91, 40, 0.14), transparent 45%),
-      linear-gradient(160deg, #f8f2eb 0%, #efe4d4 60%, #e6dac6 100%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
-  }
-
-  #sobre-overlay.abierto {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-22px);
-    pointer-events: none;
-  }
-
-  .sobre-papel-vintage {
-    position: relative;
-    width: 100%;
-    max-width: 350px;
-    aspect-ratio: 4 / 3;
-    background:
-      radial-gradient(circle at 18% 22%, rgba(178, 146, 98, 0.24), transparent 42%),
-      radial-gradient(circle at 85% 80%, rgba(180, 91, 40, 0.14), transparent 45%),
-      linear-gradient(145deg, #f5ebd9 0%, #e7d7bc 55%, #dcc7a5 100%);
-    border: 1.5px solid rgba(178, 146, 98, 0.65);
-    border-radius: 10px;
-    box-shadow:
-      0 20px 42px rgba(58, 45, 34, 0.22),
-      inset 0 0 28px rgba(139, 104, 62, 0.22);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    transform: rotate(-3deg);
-  }
-
-  .sobre-solapa-vintage {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 58%;
-    background: linear-gradient(180deg, #eadbc2 0%, #dcc7a6 100%);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    border-bottom: 1px solid rgba(178, 146, 98, 0.55);
-    transform-origin: top center;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 2;
-  }
-
-  #sobre-overlay.abriendo .sobre-solapa-vintage {
-    transform: rotateX(165deg);
-  }
-
-  .sello-lacre {
-    position: relative;
-    z-index: 3;
-    width: 92px;
-    height: 92px;
-    border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
-    background: radial-gradient(circle at 32% 28%, #cf5736 0%, #9f291c 62%, #6e170e 100%);
-    color: #f8f2eb;
-    border: 2px solid rgba(248, 242, 235, 0.35);
-    box-shadow:
-      inset 0 2px 6px rgba(255, 225, 210, 0.35),
-      inset 0 -4px 8px rgba(45, 8, 4, 0.55),
-      0 10px 22px rgba(90, 20, 12, 0.38);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .sello-lacre::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(248, 242, 235, 0.42);
-    pointer-events: none;
-  }
-
-  .sello-lacre:hover {
-    transform: scale(1.06);
-  }
-
-  .sello-letra {
-    font-family: var(--fuente-script);
-    font-size: 2.7rem;
-    line-height: 1;
-    text-shadow: 0 1px 2px rgba(30, 5, 2, 0.65);
-  }
-
-  .sobre-instruccion {
-    margin-top: 24px;
-    text-align: center;
-    color: var(--texto-suave);
-    font-size: 0.95rem;
-  }
-
-  .btn-abrir-sobre {
-    margin-top: 12px;
-    background-color: var(--terracota);
-    color: var(--bg-crema);
-    border: none;
-    padding: 10px 24px;
-    border-radius: 999px;
-    font-family: var(--fuente-cuerpo);
-    font-weight: 700;
-    font-size: 0.9rem;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-  }
-
-  .btn-abrir-sobre:hover {
-    background-color: var(--naranja-apagado);
-  }
-
-  /* ==================== PORTADA ==================== */
-  .portada-card {
-    position: relative;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 14px 32px rgba(58, 45, 34, 0.14);
-    border: 1px solid var(--borde-suave);
-    background-color: #2c241e;
-  }
-
-  .portada-card img {
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: cover;
-  }
-
-  .portada-desliza {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-decoration: none;
-    color: #fffdfb;
-    font-weight: 700;
-    font-size: 0.82rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-    animation: rebote-josefina 2s infinite;
-  }
-
-  @keyframes rebote-josefina {
-
-    0%,
-    100% {
-      transform: translateY(0);
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis XV · Josefina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-crema: #f8f2eb;
+      --tierra-dorado: #b29262;
+      --salvia-claro: #dfdbae;
+      --terracota: #b45b28;
+      --naranja-apagado: #bb7b35;
+      --texto-oscuro: #3a2d22;
+      --texto-suave: #6b5848;
+      --blanco-tarjeta: #fffdfb;
+      --borde-suave: rgba(178, 146, 98, 0.35);
+      --fuente-script: 'Great Vibes', cursive;
+      --fuente-cuerpo: 'Nunito', sans-serif;
     }
 
-    50% {
-      transform: translateY(5px);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-  }
-
-  /* ==================== TARJETA PRINCIPAL DEL DISEÑO ==================== */
-  .diseno-tarjeta {
-    margin-top: 18px;
-    background-color: #fbf7f1;
-    border: 1px solid var(--borde-suave);
-    border-radius: 24px;
-    padding: 34px 20px 38px;
-    box-shadow: 0 12px 30px rgba(58, 45, 34, 0.08);
-    text-align: center;
-  }
-
-  .titulo-script {
-    font-family: var(--fuente-script);
-    color: var(--terracota);
-    font-weight: 400;
-    line-height: 1.1;
-    margin: 0;
-  }
-
-  .titulo-grande {
-    font-size: 2.85rem;
-    margin-bottom: 6px;
-  }
-
-  .titulo-mediano {
-    font-size: 2.35rem;
-    margin-top: 28px;
-    margin-bottom: 10px;
-  }
-
-  .texto-suave {
-    font-size: 0.88rem;
-    color: var(--texto-suave);
-    margin: 0 0 10px;
-  }
-
-  /* ==================== #1: SALÓN + MAPS ==================== */
-  .lugar-fila {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 6px;
-    flex-wrap: wrap;
-  }
-
-  .salon-titulo {
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: var(--texto-oscuro);
-  }
-
-  .btn-pin-maps {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background-color: #e8ddd0;
-    color: var(--terracota);
-    border: 1.5px solid var(--terracota);
-    border-radius: 999px;
-    padding: 6px 13px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-
-  .btn-pin-maps:hover {
-    background-color: var(--terracota);
-    color: #fffdfb;
-  }
-
-  /* ==================== #2: FECHA + CALENDARIO ==================== */
-  .calendario-box {
-    position: relative;
-    max-width: 240px;
-    margin: 12px auto 10px;
-    background: #fffdfb;
-    border: 1px solid rgba(178, 146, 98, 0.45);
-    border-radius: 14px;
-    padding: 12px 12px 16px;
-    box-shadow: 0 6px 16px rgba(58, 45, 34, 0.06);
-  }
-
-  .calendario-mes {
-    font-size: 0.72rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--texto-suave);
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .calendario-dias-semana,
-  .calendario-dias {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 3px;
-    font-size: 0.72rem;
-  }
-
-  .calendario-dias-semana {
-    color: var(--tierra-dorado);
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .calendario-dias span {
-    padding: 4px 0;
-    border-radius: 50%;
-    color: var(--texto-suave);
-  }
-
-  .calendario-dias .dia-22 {
-    background-color: var(--terracota);
-    color: #fffdfb;
-    font-weight: 700;
-    box-shadow: 0 2px 6px rgba(180, 91, 40, 0.35);
-  }
-
-  .btn-marca-2 {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 8px;
-    background-color: #f2e8da;
-    color: var(--texto-oscuro);
-    border: 1.5px solid var(--tierra-dorado);
-    border-radius: 12px;
-    padding: 9px 16px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
-
-  .btn-marca-2:hover {
-    background-color: var(--salvia-claro);
-  }
-
-  .anio-2027 {
-    font-family: var(--fuente-script);
-    font-size: 2.7rem;
-    color: var(--naranja-apagado);
-    line-height: 1.05;
-    margin-top: 10px;
-  }
-
-  .hora-21 {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--texto-oscuro);
-    margin-top: 4px;
-  }
-
-  /* ==================== CUENTA REGRESIVA EN CURSIVA ==================== */
-  .cuenta-regresiva-box {
-    margin: 24px auto 8px;
-    padding: 16px 12px;
-    border-radius: 18px;
-    background: rgba(255, 253, 251, 0.85);
-    border: 1px dashed var(--tierra-dorado);
-  }
-
-  .cuenta-titulo-cursiva {
-    font-family: var(--fuente-script);
-    font-size: 2.3rem;
-    color: var(--terracota);
-    line-height: 1.1;
-    margin: 0 0 12px;
-  }
-
-  .countdown-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
-
-  .countdown-celda {
-    background: #fbf7f1;
-    border: 1px solid var(--borde-suave);
-    border-radius: 12px;
-    padding: 9px 4px;
-  }
-
-  .countdown-num {
-    display: block;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--terracota);
-    line-height: 1.1;
-  }
-
-  .countdown-etiqueta {
-    font-family: var(--fuente-script);
-    font-size: 1.2rem;
-    color: var(--texto-suave);
-  }
-
-  /* ==================== #4: DRESS CODE CON dresscode.jpg ==================== */
-  .vestido-btn {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    margin: 8px auto 6px;
-    padding: 8px 14px;
-    border-radius: 16px;
-    transition: transform 0.2s ease, background-color 0.2s ease;
-  }
-
-  .vestido-btn:hover {
-    transform: translateY(-2px);
-    background-color: rgba(223, 219, 174, 0.28);
-  }
-
-  .vestido-img {
-    width: 112px;
-    height: auto;
-    display: block;
-    border-radius: 12px;
-    mix-blend-mode: multiply;
-  }
-
-  .vestido-aviso {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--terracota);
-  }
-
-  .dresscode-detalle {
-    display: none;
-    margin: 10px auto 8px;
-    max-width: 340px;
-    background-color: #2e251f;
-    color: #fbf7f1;
-    padding: 12px 16px;
-    border-radius: 14px;
-    font-size: 0.92rem;
-    font-weight: 700;
-  }
-
-  .dresscode-detalle.abierto {
-    display: block;
-  }
-
-  /* ==================== VALOR DE LA TARJETA ==================== */
-  .nota-papel {
-    margin: 12px auto 8px;
-    max-width: 360px;
-    background: linear-gradient(180deg, #ead8be 0%, #dfc7a6 100%);
-    border-top: 2px dashed rgba(122, 92, 56, 0.35);
-    border-bottom: 2px dashed rgba(122, 92, 56, 0.35);
-    padding: 14px 16px;
-    border-radius: 6px;
-    box-shadow: 0 6px 14px rgba(58, 45, 34, 0.08);
-  }
-
-  .fila-tarjeta {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--texto-oscuro);
-    padding: 4px 0;
-  }
-
-  .puntos-guia {
-    flex: 1;
-    border-bottom: 2px dotted rgba(58, 45, 34, 0.45);
-    margin-bottom: 4px;
-  }
-
-  /* ==================== MOMENTOS DE JOSEFINA ==================== */
-  .collage-josefina {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin: 14px auto 10px;
-    max-width: 400px;
-  }
-
-  .collage-josefina img {
-    width: 100%;
-    height: 175px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 1px solid var(--borde-suave);
-    cursor: pointer;
-    transition: transform 0.2s ease;
-  }
-
-  .collage-josefina img:hover {
-    transform: scale(1.02);
-  }
-
-  /* ==================== #5: DIETAS ESPECIALES + WHATSAPP ==================== */
-  .nota-dietas {
-    margin: 12px auto 16px;
-    max-width: 370px;
-    background: linear-gradient(180deg, #ead8be 0%, #dfc7a6 100%);
-    border-top: 2px dashed rgba(122, 92, 56, 0.35);
-    border-bottom: 2px dashed rgba(122, 92, 56, 0.35);
-    padding: 14px 16px;
-    border-radius: 6px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--texto-oscuro);
-    box-shadow: 0 6px 14px rgba(58, 45, 34, 0.08);
-  }
-
-  .rsvp-form {
-    max-width: 390px;
-    margin: 12px auto 0;
-    text-align: left;
-  }
-
-  .campo {
-    margin-bottom: 12px;
-  }
-
-  .campo label {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-    color: var(--texto-oscuro);
-  }
-
-  .campo input,
-  .campo select,
-  .campo textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 11px;
-    border: 1px solid var(--tierra-dorado);
-    background: #fffdfb;
-    color: var(--texto-oscuro);
-    font-family: var(--fuente-cuerpo);
-    font-size: 0.9rem;
-  }
-
-  .asistencia-btns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .btn-asist {
-    padding: 10px;
-    border-radius: 11px;
-    border: 1.5px solid var(--tierra-dorado);
-    background: #fffdfb;
-    color: var(--texto-oscuro);
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .btn-asist.activa {
-    background: var(--terracota);
-    color: #fffdfb;
-    border-color: var(--terracota);
-  }
-
-  .btn-whatsapp {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    background-color: #25d366;
-    color: #ffffff;
-    border: none;
-    border-radius: 14px;
-    padding: 13px 18px;
-    font-family: var(--fuente-cuerpo);
-    font-weight: 700;
-    font-size: 0.95rem;
-    text-decoration: none;
-    cursor: pointer;
-    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
-    margin-top: 6px;
-  }
-
-  .btn-whatsapp:hover {
-    filter: brightness(0.96);
-  }
-
-  /* ==================== #6: CÁMARA · ÁLBUM GOOGLE FOTOS ==================== */
-  .camara-btn {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
-    margin: 10px auto 6px;
-    padding: 10px 16px;
-    border-radius: 16px;
-    border: 1px solid var(--borde-suave);
-    background: #fffdfb;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  .camara-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(58, 45, 34, 0.1);
-  }
-
-  .camara-etiqueta {
-    font-size: 0.82rem;
-    font-weight: 700;
-    color: var(--terracota);
-  }
-
-  /* ==================== #7: REGALO · DATOS BANCARIOS ==================== */
-  .texto-regalo-intro {
-    font-family: var(--fuente-script);
-    font-size: 1.55rem;
-    color: var(--texto-oscuro);
-    line-height: 1.25;
-    max-width: 340px;
-    margin: 26px auto 10px;
-  }
-
-  .regalo-btn {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 8px 14px;
-    border-radius: 16px;
-    transition: transform 0.2s ease, background-color 0.2s ease;
-  }
-
-  .regalo-btn:hover {
-    transform: translateY(-2px);
-    background-color: rgba(223, 219, 174, 0.28);
-  }
-
-  .regalo-img {
-    width: 92px;
-    height: auto;
-    display: block;
-    border-radius: 12px;
-    mix-blend-mode: multiply;
-  }
-
-  .regalo-aviso {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--terracota);
-  }
-
-  .nota-regalo-bancaria {
-    display: none;
-    margin: 12px auto 0;
-    max-width: 360px;
-    background: #fffdfb;
-    border: 1.5px solid var(--tierra-dorado);
-    border-radius: 16px;
-    padding: 16px;
-    text-align: left;
-    font-size: 0.9rem;
-    box-shadow: 0 8px 20px rgba(58, 45, 34, 0.08);
-  }
-
-  .nota-regalo-bancaria.abierta {
-    display: block;
-  }
-
-  .nota-regalo-bancaria p {
-    margin: 0 0 6px;
-  }
-
-  .btn-copiar {
-    margin-top: 6px;
-    background-color: var(--terracota);
-    color: #fffdfb;
-    border: none;
-    border-radius: 10px;
-    padding: 8px 14px;
-    font-size: 0.82rem;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* Lightbox */
-  #lightbox-josefina {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    background: rgba(34, 25, 18, 0.9);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-
-  #lightbox-josefina.activo {
-    display: flex;
-  }
-
-  #lightbox-josefina img {
-    max-width: 100%;
-    max-height: 85vh;
-    border-radius: 14px;
-  }
-</style>
-
-<!-- ==================== INTRO: SOBRE CON SELLO ==================== -->
-<div id="sobre-overlay" role="dialog" aria-label="Abrir invitación de Josefina">
-  <div class="sobre-papel-vintage">
-    <div class="sobre-solapa-vintage"></div>
-    <button type="button" class="sello-lacre" id="btn-sello-abrir-jf" aria-label="Abrir sobre">
-      <span class="sello-letra">J</span>
-    </button>
-  </div>
-  <p class="sobre-instruccion">Tocá el sello para abrir tu invitación</p>
-  <button type="button" class="btn-abrir-sobre" id="btn-texto-abrir-jf">Abrir invitación</button>
-</div>
-
-<div id="invitacion-josefina-wrap">
-
-  <!-- ==================== PORTADA ==================== -->
-  <section class="portada-card" id="portada-jf">
-    <img src="https://misxvjose.wordpress.com/wp-content/uploads/2026/12/portada.jpg" alt="Mis XV Josefina">
-    <a href="#diseno-invitacion-jf" class="portada-desliza">
-      <span>desliza</span>
-      <span>↓</span>
-    </a>
-  </section>
-
-  <!-- ==================== DISEÑO DE LA INVITACIÓN ==================== -->
-  <section class="diseno-tarjeta" id="diseno-invitacion-jf">
-
-    <!-- #1: Nos encontramos en Salón El 78 + Pin Maps -->
-    <h2 class="titulo-script titulo-grande">Nos encontramos en</h2>
-    <div class="lugar-fila">
-      <span class="salon-titulo">Salón El 78</span>
-      <a href="https://maps.app.goo.gl/wZ5uahmWo5YsUS6e7" target="_blank" rel="noopener noreferrer"
-        class="btn-pin-maps">
-        <svg width="16" height="20" viewBox="0 0 24 30" fill="none" aria-hidden="true">
-          <path d="M12 1.5C6.48 1.5 2 5.98 2 11.5C2 19 12 28.5 12 28.5C12 28.5 22 19 22 11.5C22 5.98 17.52 1.5 12 1.5Z"
-            fill="#d97a43" stroke="#7c3d19" stroke-width="1.5" />
-          <circle cx="12" cy="11.5" r="4" fill="#fffdfb" />
-        </svg>
-        <span>Cómo llegar</span>
-      </a>
-    </div>
-
-    <!-- El día 22 de Enero + #2 Calendario -->
-    <div style="margin-top: 22px;">
-      <p class="titulo-script" style="font-size: 2rem;">El día</p>
-      <p class="titulo-script" style="font-size: 2.3rem; margin-bottom: 6px;">22 de Enero</p>
-
-      <div class="calendario-box">
-        <div class="calendario-mes">Enero</div>
-        <div class="calendario-dias-semana">
-          <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
-        </div>
-        <div class="calendario-dias">
-          <span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span>
-          <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
-          <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
-          <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span
-            class="dia-22">22</span><span>23</span>
-          <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
-          <span>31</span>
-        </div>
-      </div>
-
-      <a href="https://calendar.app.google/oXWH7ZCEpwXCP4dG8" target="_blank" rel="noopener noreferrer"
-        class="btn-marca-2">
-        <span>+</span>
-        <span>Agendar en Google Calendar</span>
-      </a>
-
-      <div class="anio-2027">2027</div>
-      <p class="titulo-script" style="font-size: 1.9rem; margin-top: 6px;">A las</p>
-      <div class="hora-21">21:00 hrs</div>
-    </div>
-
-    <!-- Cuenta regresiva en cursiva -->
-    <div class="cuenta-regresiva-box">
-      <p class="cuenta-titulo-cursiva">Cuenta regresiva</p>
-      <div class="countdown-grid">
-        <div class="countdown-celda">
-          <span class="countdown-num" id="cd-dias-jf">00</span>
-          <span class="countdown-etiqueta">días</span>
-        </div>
-        <div class="countdown-celda">
-          <span class="countdown-num" id="cd-horas-jf">00</span>
-          <span class="countdown-etiqueta">horas</span>
-        </div>
-        <div class="countdown-celda">
-          <span class="countdown-num" id="cd-min-jf">00</span>
-          <span class="countdown-etiqueta">min</span>
-        </div>
-        <div class="countdown-celda">
-          <span class="countdown-num" id="cd-seg-jf">00</span>
-          <span class="countdown-etiqueta">seg</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- #4: Dress code con dresscode.jpg -->
-    <h2 class="titulo-script titulo-mediano">Dress code</h2>
-
-    <button type="button" class="vestido-btn" id="btn-vestido-jf" onclick="toggleVestidoJf()" aria-expanded="false">
-      <img src="https://misxvjose.wordpress.com/wp-content/uploads/2026/12/dresscode.jpg" alt="Ícono Dress Code"
-        class="vestido-img">
-      <span class="vestido-aviso">Tocá el vestido para ver la sugerencia</span>
-    </button>
-
-    <div class="dresscode-detalle" id="dresscode-detalle-jf">
-      Sugerencia de vestimenta: ir vestidos con colores oscuros.
-    </div>
-
-    <!-- Valor de la tarjeta -->
-    <h2 class="titulo-script titulo-mediano">Valor de la tarjeta</h2>
-    <div class="nota-papel">
-      <div class="fila-tarjeta">
-        <span>Adulto</span>
-        <span class="puntos-guia"></span>
-        <span>$45000</span>
-      </div>
-    </div>
-
-    <!-- Momentos de Josefina -->
-    <h2 class="titulo-script titulo-mediano">Momentos de Josefina</h2>
-    <p class="texto-suave">Tocá cualquier foto para verla más grande</p>
-    <div class="collage-josefina">
-      <img src="https://misxvjose.wordpress.com/wp-content/uploads/2026/12/jose1.jpeg" alt="Momentos de Josefina 1"
-        onclick="verFotoJf(this.src)">
-      <img src="https://misxvjose.wordpress.com/wp-content/uploads/2026/12/jose2.jpeg" alt="Momentos de Josefina 2"
-        onclick="verFotoJf(this.src)">
-      <img src="https://misxvjose.wordpress.com/wp-content/uploads/2026/12/jose3.jpeg" alt="Momentos de Josefina 3"
-        onclick="verFotoJf(this.src)">
-      <img src="https://misxvjose.wordpress.com/wp-content/uploads/2026/12/jose4.jpeg" alt="Momentos de Josefina 4"
-        onclick="verFotoJf(this.src)">
-    </div>
-
-    <!-- Dietas especiales + #5 Confirmación de asistencia WhatsApp -->
-    <h2 class="titulo-script titulo-mediano">Dietas especiales</h2>
-    <div class="nota-dietas">
-      Si tienes alguna dieta especial, eres intolerante, vegetariano, celiaco, nos avisas al confirmar
-    </div>
-
-    <h2 class="titulo-script titulo-mediano">Confirmación de asistencia</h2>
-
-    <form class="rsvp-form" onsubmit="enviarWhatsAppJf(event)">
-      <div class="campo">
-        <label for="rsvp-nombre-jf">Nombre y apellido</label>
-        <input type="text" id="rsvp-nombre-jf" placeholder="Tu nombre y apellido" required>
-      </div>
-
-      <div class="campo">
-        <label for="rsvp-cantidad-jf">Cantidad de personas</label>
-        <input type="number" id="rsvp-cantidad-jf" min="1" max="15" value="1" required>
-      </div>
-
-      <div class="campo">
-        <label>Asistencia</label>
-        <div class="asistencia-btns">
-          <button type="button" class="btn-asist activa" id="btn-asist-si-jf"
-            onclick="setAsistenciaJf('¡Sí, asistiré!')">
-            Sí, asisto
-          </button>
-          <button type="button" class="btn-asist" id="btn-asist-no-jf" onclick="setAsistenciaJf('No podré asistir.')">
-            No podré ir
-          </button>
-        </div>
-      </div>
-
-      <div class="campo">
-        <label for="rsvp-dieta-jf">Dieta especial</label>
-        <select id="rsvp-dieta-jf">
-          <option value="Sin dietas especiales">Sin dietas especiales</option>
-          <option value="Vegetariano/a">Vegetariano/a</option>
-          <option value="Celíaco/a">Celíaco/a</option>
-          <option value="Intolerante">Intolerante</option>
-        </select>
-      </div>
-
-      <div class="campo">
-        <label for="rsvp-detalle-jf">Detalle de dieta o mensaje</label>
-        <textarea id="rsvp-detalle-jf" rows="2" placeholder="Contanos si hay alguien con dieta especial..."></textarea>
-      </div>
-
-      <button type="submit" class="btn-whatsapp">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path
-            d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.36.08.13.08.75-.16 1.43z" />
-        </svg>
-        <span>Confirmar por WhatsApp</span>
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-crema);
+      color: var(--texto-oscuro);
+      font-family: var(--fuente-cuerpo);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ==================== INTRO: SOBRE CON SELLO ==================== */
+    #sobre-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(223, 219, 174, 0.55), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(180, 91, 40, 0.14), transparent 45%),
+        linear-gradient(160deg, #f8f2eb 0%, #efe4d4 60%, #e6dac6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+    }
+
+    #sobre-overlay.abierto {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-22px);
+      pointer-events: none;
+    }
+
+    .sobre-papel-vintage {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      aspect-ratio: 4 / 3;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(178, 146, 98, 0.24), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(180, 91, 40, 0.14), transparent 45%),
+        linear-gradient(145deg, #f5ebd9 0%, #e7d7bc 55%, #dcc7a5 100%);
+      border: 1.5px solid rgba(178, 146, 98, 0.65);
+      border-radius: 10px;
+      box-shadow:
+        0 20px 42px rgba(58, 45, 34, 0.22),
+        inset 0 0 28px rgba(139, 104, 62, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transform: rotate(-3deg);
+    }
+
+    .sobre-solapa-vintage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #eadbc2 0%, #dcc7a6 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(178, 146, 98, 0.55);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    #sobre-overlay.abriendo .sobre-solapa-vintage {
+      transform: rotateX(165deg);
+    }
+
+    .sello-lacre {
+      position: relative;
+      z-index: 3;
+      width: 92px;
+      height: 92px;
+      border-radius: 47% 53% 49% 51% / 52% 46% 54% 48%;
+      background: radial-gradient(circle at 32% 28%, #cf5736 0%, #9f291c 62%, #6e170e 100%);
+      color: #f8f2eb;
+      border: 2px solid rgba(248, 242, 235, 0.35);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 225, 210, 0.35),
+        inset 0 -4px 8px rgba(45, 8, 4, 0.55),
+        0 10px 22px rgba(90, 20, 12, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sello-lacre::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(248, 242, 235, 0.42);
+      pointer-events: none;
+    }
+
+    .sello-lacre:hover {
+      transform: scale(1.06);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 225, 210, 0.45),
+        inset 0 -4px 8px rgba(45, 8, 4, 0.55),
+        0 14px 26px rgba(90, 20, 12, 0.48);
+    }
+
+    .sello-letra {
+      font-family: 'Great Vibes', cursive;
+      font-style: italic;
+      font-size: 3.1rem;
+      font-weight: 400;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(30, 5, 2, 0.65);
+    }
+
+    .sobre-instruccion {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .btn-abrir-sobre {
+      margin-top: 12px;
+      background-color: var(--terracota);
+      color: var(--bg-crema);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-family: var(--fuente-cuerpo);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: background-color 0.25s ease;
+    }
+
+    .btn-abrir-sobre:hover {
+      background-color: var(--naranja-apagado);
+    }
+
+    .music-toggle {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 900;
+      background: var(--blanco-tarjeta);
+      color: var(--terracota);
+      border: 1.5px solid var(--tierra-dorado);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-family: var(--fuente-cuerpo);
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(58, 45, 34, 0.16);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==================== CONTENEDOR GENERAL ==================== */
+    .invitacion-wrap {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px 14px 64px;
+    }
+
+    /* ==================== PORTADA ==================== */
+    .portada-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(58, 45, 34, 0.14);
+      border: 1px solid var(--borde-suave);
+      background-color: #2c241e;
+    }
+
+    .portada-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .portada-desliza {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #fffdfb;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      animation: rebote 2s infinite;
+    }
+
+    @keyframes rebote {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(5px);
+      }
+    }
+
+    /* ==================== TARJETA PRINCIPAL DEL DISEÑO ==================== */
+    .diseno-tarjeta {
+      margin-top: 18px;
+      background-color: #fbf7f1;
+      border: 1px solid var(--borde-suave);
+      border-radius: 24px;
+      padding: 34px 20px 38px;
+      box-shadow: 0 12px 30px rgba(58, 45, 34, 0.08);
+      text-align: center;
+    }
+
+    .titulo-script {
+      font-family: var(--fuente-script);
+      color: var(--terracota);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .titulo-grande {
+      font-size: 2.85rem;
+      margin-bottom: 6px;
+    }
+
+    .titulo-mediano {
+      font-size: 2.35rem;
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    .texto-suave {
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+    }
+
+    /* ==================== #1: SALÓN + MAPS ==================== */
+    .lugar-fila {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .salon-titulo {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+    }
+
+    .btn-pin-maps {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #e8ddd0;
+      color: var(--terracota);
+      border: 1.5px solid var(--terracota);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pin-maps:hover {
+      background-color: var(--terracota);
+      color: #fffdfb;
+    }
+
+    /* ==================== #2: FECHA + CALENDARIO ==================== */
+    .calendario-box {
+      position: relative;
+      max-width: 240px;
+      margin: 12px auto 10px;
+      background: #fffdfb;
+      border: 1px solid rgba(178, 146, 98, 0.45);
+      border-radius: 14px;
+      padding: 12px 12px 16px;
+      box-shadow: 0 6px 16px rgba(58, 45, 34, 0.06);
+    }
+
+    .calendario-mes {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .calendario-dias-semana,
+    .calendario-dias {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      font-size: 0.72rem;
+    }
+
+    .calendario-dias-semana {
+      color: var(--tierra-dorado);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .calendario-dias span {
+      padding: 4px 0;
+      border-radius: 50%;
+      color: var(--texto-suave);
+    }
+
+    .calendario-dias .dia-22 {
+      background-color: var(--terracota);
+      color: #fffdfb;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(180, 91, 40, 0.35);
+    }
+
+    .btn-marca-2 {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 8px;
+      background-color: #f2e8da;
+      color: var(--texto-oscuro);
+      border: 1.5px solid var(--tierra-dorado);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-marca-2:hover {
+      background-color: var(--salvia-claro);
+    }
+
+    .anio-2027 {
+      font-family: var(--fuente-script);
+      font-size: 2.7rem;
+      color: var(--naranja-apagado);
+      line-height: 1.05;
+      margin-top: 10px;
+    }
+
+    .hora-21 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      margin-top: 4px;
+    }
+
+    /* ==================== CUENTA REGRESIVA EN CURSIVA ==================== */
+    .cuenta-regresiva-box {
+      margin: 24px auto 8px;
+      padding: 16px 12px;
+      border-radius: 18px;
+      background: rgba(255, 253, 251, 0.85);
+      border: 1px dashed var(--tierra-dorado);
+    }
+
+    .cuenta-titulo-cursiva {
+      font-family: var(--fuente-script);
+      font-size: 2.3rem;
+      color: var(--terracota);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .countdown-celda {
+      background: #fbf7f1;
+      border: 1px solid var(--borde-suave);
+      border-radius: 12px;
+      padding: 9px 4px;
+    }
+
+    .countdown-num {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--terracota);
+      line-height: 1.1;
+    }
+
+    .countdown-etiqueta {
+      font-family: var(--fuente-script);
+      font-size: 1.2rem;
+      color: var(--texto-suave);
+    }
+
+    /* ==================== #4: DRESS CODE ==================== */
+    .vestido-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      margin: 8px auto 6px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .vestido-btn:hover {
+      transform: translateY(-2px);
+      background-color: rgba(223, 219, 174, 0.28);
+    }
+
+    .vestido-img {
+      width: 112px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      mix-blend-mode: multiply;
+    }
+
+    .vestido-aviso {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--terracota);
+    }
+
+    .dresscode-detalle {
+      display: none;
+      margin: 10px auto 8px;
+      max-width: 340px;
+      background-color: #2e251f;
+      color: #fbf7f1;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .dresscode-detalle.abierto {
+      display: block;
+    }
+
+    /* ==================== VALOR DE LA TARJETA ==================== */
+    .nota-papel {
+      margin: 12px auto 8px;
+      max-width: 360px;
+      background: linear-gradient(180deg, #ead8be 0%, #dfc7a6 100%);
+      border-top: 2px dashed rgba(122, 92, 56, 0.35);
+      border-bottom: 2px dashed rgba(122, 92, 56, 0.35);
+      padding: 14px 16px;
+      border-radius: 6px;
+      box-shadow: 0 6px 14px rgba(58, 45, 34, 0.08);
+    }
+
+    .fila-tarjeta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      padding: 4px 0;
+    }
+
+    .puntos-guia {
+      flex: 1;
+      border-bottom: 2px dotted rgba(58, 45, 34, 0.45);
+      margin-bottom: 4px;
+    }
+
+    /* ==================== MOMENTOS DE JOSEFINA ==================== */
+    .collage-josefina {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px auto 10px;
+      max-width: 400px;
+    }
+
+    .collage-josefina img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--borde-suave);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .collage-josefina img:hover {
+      transform: scale(1.02);
+    }
+
+    /* ==================== #5: DIETAS ESPECIALES + WHATSAPP ==================== */
+    .nota-dietas {
+      margin: 12px auto 16px;
+      max-width: 370px;
+      background: linear-gradient(180deg, #ead8be 0%, #dfc7a6 100%);
+      border-top: 2px dashed rgba(122, 92, 56, 0.35);
+      border-bottom: 2px dashed rgba(122, 92, 56, 0.35);
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--texto-oscuro);
+      box-shadow: 0 6px 14px rgba(58, 45, 34, 0.08);
+    }
+
+    .rsvp-form {
+      max-width: 390px;
+      margin: 12px auto 0;
+      text-align: left;
+    }
+
+    .campo {
+      margin-bottom: 12px;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--texto-oscuro);
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--tierra-dorado);
+      background: #fffdfb;
+      color: var(--texto-oscuro);
+      font-family: var(--fuente-cuerpo);
+      font-size: 0.9rem;
+    }
+
+    .asistencia-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-asist {
+      padding: 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--tierra-dorado);
+      background: #fffdfb;
+      color: var(--texto-oscuro);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-asist.activa {
+      background: var(--terracota);
+      color: #fffdfb;
+      border-color: var(--terracota);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background-color: #25d366;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-family: var(--fuente-cuerpo);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+      margin-top: 6px;
+    }
+
+    .btn-whatsapp:hover {
+      filter: brightness(0.96);
+    }
+
+    /* ==================== #6: CÁMARA · ÁLBUM GOOGLE FOTOS ==================== */
+    .camara-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      margin: 10px auto 6px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--borde-suave);
+      background: #fffdfb;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .camara-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(58, 45, 34, 0.1);
+    }
+
+    .camara-etiqueta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--terracota);
+    }
+
+    /* ==================== #7: REGALO · DATOS BANCARIOS ==================== */
+    .texto-regalo-intro {
+      font-family: var(--fuente-script);
+      font-size: 1.55rem;
+      color: var(--texto-oscuro);
+      line-height: 1.25;
+      max-width: 340px;
+      margin: 26px auto 10px;
+    }
+
+    .regalo-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: 16px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .regalo-btn:hover {
+      transform: translateY(-2px);
+      background-color: rgba(223, 219, 174, 0.28);
+    }
+
+    .regalo-img {
+      width: 92px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+      mix-blend-mode: multiply;
+    }
+
+    .regalo-aviso {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--terracota);
+    }
+
+    .nota-regalo-bancaria {
+      display: none;
+      margin: 12px auto 0;
+      max-width: 360px;
+      background: #fffdfb;
+      border: 1.5px solid var(--tierra-dorado);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: left;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 20px rgba(58, 45, 34, 0.08);
+    }
+
+    .nota-regalo-bancaria.abierta {
+      display: block;
+    }
+
+    .nota-regalo-bancaria p {
+      margin-bottom: 6px;
+    }
+
+    .btn-copiar {
+      margin-top: 6px;
+      background-color: var(--terracota);
+      color: #fffdfb;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(34, 25, 18, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #lightbox.activo {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==================== INTRO: SOBRE + MÚSICA ==================== -->
+  <div id="sobre-overlay" role="dialog" aria-label="Abrir invitación de Josefina">
+    <div class="sobre-papel-vintage">
+      <div class="sobre-solapa-vintage"></div>
+      <button type="button" class="sello-lacre" id="btn-sello-abrir" aria-label="Abrir sobre">
+        <span class="sello-letra">J</span>
       </button>
-    </form>
-
-    <!-- #6: Compartí tus fotos de la fiesta (Álbum Google Fotos) -->
-    <h2 class="titulo-script titulo-mediano">Compartí tus fotos de la fiesta</h2>
-
-    <a href="https://photos.google.com/album/AF1QipMD2UUdQ1wXBUo-5OM5wLjG3SdCIdhbFpbRQX-_" target="_blank"
-      rel="noopener noreferrer" class="camara-btn">
-      <svg width="78" height="58" viewBox="0 0 84 62" fill="none" aria-hidden="true">
-        <rect x="6" y="13" width="72" height="44" rx="8" fill="#6d4c3d" stroke="#3a2d22" stroke-width="2" />
-        <rect x="24" y="6" width="18" height="8" rx="3" fill="#c8b79f" stroke="#3a2d22" stroke-width="1.8" />
-        <rect x="6" y="25" width="72" height="12" fill="#e5d5bc" />
-        <circle cx="42" cy="36" r="14" fill="#d9cbb8" stroke="#3a2d22" stroke-width="2" />
-        <circle cx="42" cy="36" r="8.5" fill="#4f4238" stroke="#2a2019" stroke-width="1.5" />
-        <circle cx="39" cy="33" r="2.8" fill="#fffdfb" opacity="0.8" />
-        <rect x="60" y="18" width="9" height="5" rx="1.5" fill="#dfdbae" stroke="#3a2d22" stroke-width="1.2" />
-      </svg>
-      <span class="camara-etiqueta">Abrir álbum de Google Fotos</span>
-    </a>
-
-    <!-- #7: Regalo con nota de datos bancarios -->
-    <p class="texto-regalo-intro">
-      Tu presencia es nuestro mejor regalo, y si deseás enviarnos un presente puedes hacerlo aquí.
-    </p>
-
-    <button type="button" class="regalo-btn" id="btn-regalo-jf" onclick="toggleRegaloJf()" aria-expanded="false">
-      <img src="https://misxvjose.wordpress.com/wp-content/uploads/2026/12/regalo.jpg" alt="Ícono Regalos"
-        class="regalo-img">
-      <span class="regalo-aviso">Tocá el regalo para ver los datos bancarios</span>
-    </button>
-
-    <div class="nota-regalo-bancaria" id="nota-regalo-bancaria-jf">
-      <p style="font-weight: 700; color: var(--terracota); margin-bottom: 8px;">Datos para enviar tu regalo:</p>
-      <p><strong>Titular:</strong> [NOMBRE_TITULAR_CUENTA]</p>
-      <p><strong>Banco / Billetera:</strong> [NOMBRE_BANCO]</p>
-      <p><strong>Alias:</strong> <span id="alias-regalo-jf">[ALIAS_AQUI]</span></p>
-      <p><strong>CBU / CVU:</strong> <span id="cbu-regalo-jf">[CBU_AQUI]</span></p>
-      <button type="button" class="btn-copiar" onclick="copiarAliasJf()">Copiar Alias</button>
     </div>
+    <p class="sobre-instruccion">Tocá el sello para abrir tu invitación con música</p>
+    <button type="button" class="btn-abrir-sobre" id="btn-texto-abrir">Abrir invitación</button>
+  </div>
 
-  </section>
-</div>
+  <audio id="musica-fiesta" src="./musica.mp3" loop preload="auto"></audio>
 
-<div id="lightbox-josefina" onclick="cerrarFotoJf()">
-  <img id="lightbox-img-jf" src="" alt="Foto ampliada de Josefina">
-</div>
+  <button type="button" class="music-toggle" id="btn-musica" onclick="toggleMusica()" aria-label="Controlar música">
+    <span id="icono-musica">♪</span>
+    <span id="texto-musica">Música</span>
+  </button>
 
-<script>
-  (function () {
-    let asistenciaJf = '¡Sí, asistiré!';
+  <main class="invitacion-wrap">
 
-    const overlayJf = document.getElementById('sobre-overlay');
-    const btnSelloJf = document.getElementById('btn-sello-abrir-jf');
-    const btnTextoJf = document.getElementById('btn-texto-abrir-jf');
+    <!-- ==================== PORTADA ==================== -->
+    <section class="portada-card" id="portada">
+      <img src="./Portada.jpg" alt="Mis XV Josefina">
+      <a href="#diseno-invitacion" class="portada-desliza">
+        <span>desliza</span>
+        <span>↓</span>
+      </a>
+    </section>
 
-    function abrirSobreJf() {
-      if (!overlayJf) return;
-      overlayJf.classList.add('abriendo');
-      setTimeout(function () {
-        overlayJf.classList.add('abierto');
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }, 420);
+    <!-- ==================== DISEÑO DE LA INVITACIÓN ==================== -->
+    <section class="diseno-tarjeta" id="diseno-invitacion">
+
+      <!-- #1: Nos encontramos en Salón El 78 + Pin Maps -->
+      <h2 class="titulo-script titulo-grande">Nos encontramos en</h2>
+      <div class="lugar-fila">
+        <span class="salon-titulo">Salón El 78</span>
+        <a href="https://maps.app.goo.gl/wZ5uahmWo5YsUS6e7" target="_blank" rel="noopener noreferrer"
+          class="btn-pin-maps">
+          <svg width="16" height="20" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+            <path
+              d="M12 1.5C6.48 1.5 2 5.98 2 11.5C2 19 12 28.5 12 28.5C12 28.5 22 19 22 11.5C22 5.98 17.52 1.5 12 1.5Z"
+              fill="#d97a43" stroke="#7c3d19" stroke-width="1.5" />
+            <circle cx="12" cy="11.5" r="4" fill="#fffdfb" />
+          </svg>
+          <span>Cómo llegar</span>
+        </a>
+      </div>
+
+      <!-- El día 22 de Enero + #2 Calendario -->
+      <div style="margin-top: 22px;">
+        <p class="titulo-script" style="font-size: 2rem;">El día</p>
+        <p class="titulo-script" style="font-size: 2.3rem; margin-bottom: 6px;">22 de Enero</p>
+
+        <div class="calendario-box">
+          <div class="calendario-mes">Enero</div>
+          <div class="calendario-dias-semana">
+            <span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span>
+          </div>
+          <div class="calendario-dias">
+            <span></span><span></span><span></span><span></span><span></span><span>1</span><span>2</span>
+            <span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>
+            <span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span>
+            <span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span
+              class="dia-22">22</span><span>23</span>
+            <span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span>
+            <span>31</span>
+          </div>
+        </div>
+
+        <a href="https://calendar.app.google/oXWH7ZCEpwXCP4dG8" target="_blank" rel="noopener noreferrer"
+          class="btn-marca-2">
+          <span>+</span>
+          <span>Agendar en Google Calendar</span>
+        </a>
+
+        <div class="anio-2027">2027</div>
+        <p class="titulo-script" style="font-size: 1.9rem; margin-top: 6px;">A las</p>
+        <div class="hora-21">21:00 hrs</div>
+      </div>
+
+      <!-- Cuenta regresiva en cursiva -->
+      <div class="cuenta-regresiva-box">
+        <p class="cuenta-titulo-cursiva">Cuenta regresiva</p>
+        <div class="countdown-grid">
+          <div class="countdown-celda">
+            <span class="countdown-num" id="cd-dias">00</span>
+            <span class="countdown-etiqueta">días</span>
+          </div>
+          <div class="countdown-celda">
+            <span class="countdown-num" id="cd-horas">00</span>
+            <span class="countdown-etiqueta">horas</span>
+          </div>
+          <div class="countdown-celda">
+            <span class="countdown-num" id="cd-min">00</span>
+            <span class="countdown-etiqueta">min</span>
+          </div>
+          <div class="countdown-celda">
+            <span class="countdown-num" id="cd-seg">00</span>
+            <span class="countdown-etiqueta">seg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- #4: Dress code -->
+      <h2 class="titulo-script titulo-mediano">Dress code</h2>
+
+      <button type="button" class="vestido-btn" id="btn-vestido" onclick="toggleVestido()" aria-expanded="false">
+        <img src="./dresscode.jpg" alt="Ícono Dress Code" class="vestido-img">
+        <span class="vestido-aviso">Tocá el vestido para ver la sugerencia</span>
+      </button>
+
+      <div class="dresscode-detalle" id="dresscode-detalle">
+        Sugerencia de vestimenta: ir vestidos con colores oscuros.
+      </div>
+
+      <!-- Valor de la tarjeta -->
+      <h2 class="titulo-script titulo-mediano">Valor de la tarjeta</h2>
+      <div class="nota-papel">
+        <div class="fila-tarjeta">
+          <span>Adulto</span>
+          <span class="puntos-guia"></span>
+          <span>$45000</span>
+        </div>
+      </div>
+
+      <!-- Momentos de Josefina -->
+      <h2 class="titulo-script titulo-mediano">Momentos de Josefina</h2>
+      <p class="texto-suave">Tocá cualquier foto para verla más grande</p>
+      <div class="collage-josefina">
+        <img src="./jose1.jpeg" alt="Momentos de Josefina 1" onclick="verFoto(this.src)">
+        <img src="./jose2.jpeg" alt="Momentos de Josefina 2" onclick="verFoto(this.src)">
+        <img src="./jose3.jpeg" alt="Momentos de Josefina 3" onclick="verFoto(this.src)">
+        <img src="./jose4.jpeg" alt="Momentos de Josefina 4" onclick="verFoto(this.src)">
+      </div>
+
+      <!-- Dietas especiales + #5 Confirmación de asistencia WhatsApp -->
+      <h2 class="titulo-script titulo-mediano">Dietas especiales</h2>
+      <div class="nota-dietas">
+        Si tienes alguna dieta especial, eres intolerante, vegetariano, celiaco, nos avisas al confirmar
+      </div>
+
+      <h2 class="titulo-script titulo-mediano">Confirmación de asistencia</h2>
+
+      <form class="rsvp-form" onsubmit="enviarWhatsApp(event)">
+        <div class="campo">
+          <label for="rsvp-nombre">Nombre y apellido</label>
+          <input type="text" id="rsvp-nombre" placeholder="Tu nombre y apellido" required>
+        </div>
+
+        <div class="campo">
+          <label for="rsvp-cantidad">Cantidad de personas</label>
+          <input type="number" id="rsvp-cantidad" min="1" max="15" value="1" required>
+        </div>
+
+        <div class="campo">
+          <label>Asistencia</label>
+          <div class="asistencia-btns">
+            <button type="button" class="btn-asist activa" id="btn-asist-si" onclick="setAsistencia('¡Sí, asistiré!')">
+              Sí, asisto
+            </button>
+            <button type="button" class="btn-asist" id="btn-asist-no" onclick="setAsistencia('No podré asistir.')">
+              No podré ir
+            </button>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="rsvp-dieta">Dieta especial</label>
+          <select id="rsvp-dieta">
+            <option value="Sin dietas especiales">Sin dietas especiales</option>
+            <option value="Vegetariano/a">Vegetariano/a</option>
+            <option value="Celíaco/a">Celíaco/a</option>
+            <option value="Intolerante">Intolerante</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="rsvp-detalle">Detalle de dieta o mensaje</label>
+          <textarea id="rsvp-detalle" rows="2" placeholder="Contanos si hay alguien con dieta especial..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.15.11-1.85-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07s.77-2.18 1.04-2.48c.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.36.08.13.08.75-.16 1.43z" />
+          </svg>
+          <span>Confirmar por WhatsApp</span>
+        </button>
+      </form>
+
+      <!-- #6: Compartí tus fotos de la fiesta (Álbum Google Fotos) -->
+      <h2 class="titulo-script titulo-mediano">Compartí tus fotos de la fiesta</h2>
+
+      <a href="https://photos.google.com/album/AF1QipMD2UUdQ1wXBUo-5OM5wLjG3SdCIdhbFpbRQX-_" target="_blank"
+        rel="noopener noreferrer" class="camara-btn">
+        <svg width="78" height="58" viewBox="0 0 84 62" fill="none" aria-hidden="true">
+          <rect x="6" y="13" width="72" height="44" rx="8" fill="#6d4c3d" stroke="#3a2d22" stroke-width="2" />
+          <rect x="24" y="6" width="18" height="8" rx="3" fill="#c8b79f" stroke="#3a2d22" stroke-width="1.8" />
+          <rect x="6" y="25" width="72" height="12" fill="#e5d5bc" />
+          <circle cx="42" cy="36" r="14" fill="#d9cbb8" stroke="#3a2d22" stroke-width="2" />
+          <circle cx="42" cy="36" r="8.5" fill="#4f4238" stroke="#2a2019" stroke-width="1.5" />
+          <circle cx="39" cy="33" r="2.8" fill="#fffdfb" opacity="0.8" />
+          <rect x="60" y="18" width="9" height="5" rx="1.5" fill="#dfdbae" stroke="#3a2d22" stroke-width="1.2" />
+        </svg>
+        <span class="camara-etiqueta">Abrir álbum de Google Fotos</span>
+      </a>
+
+      <!-- #7: Regalo con nota de datos bancarios -->
+      <p class="texto-regalo-intro">
+        Tu presencia es nuestro mejor regalo, y si deseás enviarnos un presente puedes hacerlo aquí.
+      </p>
+
+      <button type="button" class="regalo-btn" id="btn-regalo" onclick="toggleRegalo()" aria-expanded="false">
+        <img src="./regalo.jpg" alt="Ícono Regalos" class="regalo-img">
+        <span class="regalo-aviso">Tocá el regalo para ver los datos bancarios</span>
+      </button>
+
+      <div class="nota-regalo-bancaria" id="nota-regalo-bancaria">
+        <p style="font-weight: 700; color: var(--terracota); margin-bottom: 8px;">Datos para enviar tu regalo:</p>
+        <p><strong>Titular:</strong> [NOMBRE_TITULAR_CUENTA]</p>
+        <p><strong>Banco / Billetera:</strong> [NOMBRE_BANCO]</p>
+        <p><strong>Alias:</strong> <span id="alias-regalo">[ALIAS_AQUI]</span></p>
+        <p><strong>CBU / CVU:</strong> <span id="cbu-regalo">[CBU_AQUI]</span></p>
+        <button type="button" class="btn-copiar" onclick="copiarAlias()">Copiar Alias</button>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Lightbox para ampliar fotos de Josefina -->
+  <div id="lightbox" onclick="cerrarFoto()">
+    <img id="lightbox-img" src="" alt="Foto ampliada de Josefina">
+  </div>
+
+  <script>
+    let asistenciaActual = '¡Sí, asistiré!';
+
+    /* ==================== INTRO + MÚSICA ==================== */
+    const overlay = document.getElementById('sobre-overlay');
+    const audio = document.getElementById('musica-fiesta');
+    const btnMusica = document.getElementById('btn-musica');
+    const textoMusica = document.getElementById('texto-musica');
+    const btnSelloAbrir = document.getElementById('btn-sello-abrir');
+    const btnTextoAbrir = document.getElementById('btn-texto-abrir');
+
+    function actualizarBotonMusica() {
+      if (!audio || !textoMusica) return;
+      textoMusica.textContent = audio.paused ? 'Música' : 'Pausar';
     }
 
-    if (btnSelloJf) btnSelloJf.addEventListener('click', abrirSobreJf);
-    if (btnTextoJf) btnTextoJf.addEventListener('click', abrirSobreJf);
+    function intentarReproducirMusica() {
+      if (!audio) return;
+      audio.load();
+      const promesa = audio.play();
+      if (promesa && typeof promesa.then === 'function') {
+        promesa
+          .then(() => actualizarBotonMusica())
+          .catch(() => actualizarBotonMusica());
+      } else {
+        actualizarBotonMusica();
+      }
+    }
 
-    const fechaFiestaJf = new Date('2027-01-22T21:00:00-03:00').getTime();
+    function abrirInvitacion() {
+      if (overlay) {
+        overlay.classList.add('abriendo');
+        setTimeout(() => {
+          overlay.classList.add('abierto');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }, 420);
+      }
+      intentarReproducirMusica();
+    }
 
-    function actualizarCuentaJf() {
+    function toggleMusica() {
+      if (!audio) return;
+      if (audio.paused) {
+        intentarReproducirMusica();
+      } else {
+        audio.pause();
+        actualizarBotonMusica();
+      }
+    }
+
+    if (btnSelloAbrir) btnSelloAbrir.addEventListener('click', abrirInvitacion);
+    if (btnTextoAbrir) btnTextoAbrir.addEventListener('click', abrirInvitacion);
+
+    if (audio) {
+      audio.addEventListener('play', actualizarBotonMusica);
+      audio.addEventListener('pause', actualizarBotonMusica);
+    }
+
+    /* ==================== CUENTA REGRESIVA (22 ENE 2027 21:00 HS) ==================== */
+    const fechaFiesta = new Date('2027-01-22T21:00:00-03:00').getTime();
+
+    function actualizarCuenta() {
       const ahora = new Date().getTime();
-      const diff = fechaFiestaJf - ahora;
-
-      const elDias = document.getElementById('cd-dias-jf');
-      const elHoras = document.getElementById('cd-horas-jf');
-      const elMin = document.getElementById('cd-min-jf');
-      const elSeg = document.getElementById('cd-seg-jf');
-      if (!elDias || !elHoras || !elMin || !elSeg) return;
+      const diff = fechaFiesta - ahora;
 
       if (diff <= 0) {
-        elDias.textContent = '00';
-        elHoras.textContent = '00';
-        elMin.textContent = '00';
-        elSeg.textContent = '00';
+        document.getElementById('cd-dias').textContent = '00';
+        document.getElementById('cd-horas').textContent = '00';
+        document.getElementById('cd-min').textContent = '00';
+        document.getElementById('cd-seg').textContent = '00';
         return;
       }
 
@@ -1011,77 +1083,76 @@
       const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
       const s = Math.floor((diff % (1000 * 60)) / 1000);
 
-      elDias.textContent = String(d).padStart(2, '0');
-      elHoras.textContent = String(h).padStart(2, '0');
-      elMin.textContent = String(m).padStart(2, '0');
-      elSeg.textContent = String(s).padStart(2, '0');
+      document.getElementById('cd-dias').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-horas').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-min').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-seg').textContent = String(s).padStart(2, '0');
     }
 
-    actualizarCuentaJf();
-    setInterval(actualizarCuentaJf, 1000);
+    actualizarCuenta();
+    setInterval(actualizarCuenta, 1000);
 
-    window.toggleVestidoJf = function () {
-      const detalle = document.getElementById('dresscode-detalle-jf');
-      const btn = document.getElementById('btn-vestido-jf');
+    /* ==================== INTERACCIONES #4, #5 Y #7 ==================== */
+    function toggleVestido() {
+      const detalle = document.getElementById('dresscode-detalle');
+      const btn = document.getElementById('btn-vestido');
       if (!detalle || !btn) return;
       const abierto = detalle.classList.toggle('abierto');
       btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-    };
+    }
 
-    window.setAsistenciaJf = function (valor) {
-      asistenciaJf = valor;
-      document.getElementById('btn-asist-si-jf').classList.toggle('activa', valor.includes('Sí'));
-      document.getElementById('btn-asist-no-jf').classList.toggle('activa', !valor.includes('Sí'));
-    };
+    function setAsistencia(valor) {
+      asistenciaActual = valor;
+      document.getElementById('btn-asist-si').classList.toggle('activa', valor.includes('Sí'));
+      document.getElementById('btn-asist-no').classList.toggle('activa', !valor.includes('Sí'));
+    }
 
-    window.enviarWhatsAppJf = function (e) {
+    function enviarWhatsApp(e) {
       e.preventDefault();
-      const nombre = document.getElementById('rsvp-nombre-jf').value.trim();
-      const cantidad = document.getElementById('rsvp-cantidad-jf').value;
-      const dieta = document.getElementById('rsvp-dieta-jf').value;
-      const detalle = document.getElementById('rsvp-detalle-jf').value.trim();
+      const nombre = document.getElementById('rsvp-nombre').value.trim();
+      const cantidad = document.getElementById('rsvp-cantidad').value;
+      const dieta = document.getElementById('rsvp-dieta').value;
+      const detalle = document.getElementById('rsvp-detalle').value.trim();
 
-      let texto = 'Hola! Confirmación para los XV de Josefina (22/01/2027):\n';
-      texto += '• Nombre y apellido: ' + nombre + '\n';
-      texto += '• Asistencia: ' + asistenciaJf + '\n';
-      texto += '• Cantidad de personas: ' + cantidad + '\n';
-      texto += '• Dieta especial: ' + dieta;
+      let texto = `Hola! Confirmación para los XV de Josefina (22/01/2027):\n`;
+      texto += `• Nombre y apellido: ${nombre}\n`;
+      texto += `• Asistencia: ${asistenciaActual}\n`;
+      texto += `• Cantidad de personas: ${cantidad}\n`;
+      texto += `• Dieta especial: ${dieta}`;
       if (detalle) {
-        texto += '\n• Detalle: ' + detalle;
+        texto += `\n• Detalle: ${detalle}`;
       }
 
-      const url = 'https://wa.me/5493512485998?text=' + encodeURIComponent(texto);
+      const url = `https://wa.me/5493512485998?text=${encodeURIComponent(texto)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
-    };
+    }
 
-    window.toggleRegaloJf = function () {
-      const nota = document.getElementById('nota-regalo-bancaria-jf');
-      const btn = document.getElementById('btn-regalo-jf');
+    function toggleRegalo() {
+      const nota = document.getElementById('nota-regalo-bancaria');
+      const btn = document.getElementById('btn-regalo');
       if (!nota || !btn) return;
       const abierta = nota.classList.toggle('abierta');
       btn.setAttribute('aria-expanded', abierta ? 'true' : 'false');
-    };
+    }
 
-    window.copiarAliasJf = function () {
-      const alias = document.getElementById('alias-regalo-jf').textContent.trim();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(alias).then(function () {
-          alert('Alias copiado: ' + alias);
-        }).catch(function () {
-          alert('Alias: ' + alias);
-        });
-      } else {
+    function copiarAlias() {
+      const alias = document.getElementById('alias-regalo').textContent.trim();
+      navigator.clipboard?.writeText(alias).then(() => {
+        alert('Alias copiado: ' + alias);
+      }).catch(() => {
         alert('Alias: ' + alias);
-      }
-    };
+      });
+    }
 
-    window.verFotoJf = function (src) {
-      document.getElementById('lightbox-img-jf').src = src;
-      document.getElementById('lightbox-josefina').classList.add('activo');
-    };
+    function verFoto(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('activo');
+    }
 
-    window.cerrarFotoJf = function () {
-      document.getElementById('lightbox-josefina').classList.remove('activo');
-    };
-  })();
-</script>
+    function cerrarFoto() {
+      document.getElementById('lightbox').classList.remove('activo');
+    }
+  </script>
+</body>
+
+</html>
